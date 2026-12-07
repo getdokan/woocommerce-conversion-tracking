@@ -26,8 +26,9 @@ PREFIX=""
 EXTRA=""
 URLS=""
 
+# --context=cli: WP-CLI 3 activates plugins in the admin context, where WooCommerce's setup wizard redirect ends the command.
 wpc() {
-    WORDPRESS_TABLE_PREFIX="$PREFIX" WORDPRESS_CONFIG_EXTRA="$EXTRA" wp --path="$WP_PATH" "$@"
+    WORDPRESS_TABLE_PREFIX="$PREFIX" WORDPRESS_CONFIG_EXTRA="$EXTRA" wp --path="$WP_PATH" --context=cli "$@"
 }
 
 drop_tables() {
