@@ -61,6 +61,7 @@
         "@opentelemetry/instrumentation-mysql": "^0.67.0",
         "@opentelemetry/instrumentation-mongoose": "^0.67.0",
         "@opentelemetry/instrumentation-tedious": "^0.40.0",
-        "glob@>=10.0.0 <10.5.0": "^10.5.0"
+        "glob@>=10.0.0 <10.5.0": "^10.5.0",
+        "cross-spawn": "^7.1.0"
     }
 }
