@@ -8,8 +8,8 @@ Requires PHP: 7.4
 WC requires at least: 8.5.0
 WC tested up to: 11.1
 Stable tag: 3.0.0
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: GPLv2
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Conversion tracking for WooCommerce: send purchases to Meta Pixel, GA4, Google Ads and X. Counts each purchase once and respects cookie choices.
 
