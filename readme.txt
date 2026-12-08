@@ -2,7 +2,7 @@
 Contributors: tareq1988, wedevs
 Tags: woocommerce, conversion tracking, tracking pixel, analytics, ecommerce
 Donate link: https://tareq.co/donate/
-Requires at least: 7.0
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.5.0
@@ -101,7 +101,7 @@ Appsero is provided by Appsero: [Privacy Policy](https://appsero.com/privacy-pol
 
 = Minimum Requirements =
 
-* WordPress 7.0
+* WordPress 6.6
 * WooCommerce 8.5
 * PHP 7.4
 
