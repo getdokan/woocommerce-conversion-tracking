@@ -8,7 +8,7 @@ Author: weDevs
 Author URI: https://wedevs.com/?utm_source=ORG_Author_URI_WCCT
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Requires at least: 7.0
+Requires at least: 6.6
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.5.0
