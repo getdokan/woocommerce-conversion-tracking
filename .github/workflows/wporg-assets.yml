@@ -1,0 +1,79 @@
+name: Update WP.org Assets
+
+# Sends .wordpress-org/ (screenshots, banners, icons) to the plugin's SVN assets folder without a release.
+# It never touches readme.txt or the plugin code, so the Stable tag can't change from here.
+on:
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: 'Only list what would change, commit nothing'
+                type: boolean
+                default: true
+            allow_deletions:
+                description: 'Allow removing assets that are not in .wordpress-org/'
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+
+concurrency:
+    group: wporg-assets
+    cancel-in-progress: false
+
+jobs:
+    assets:
+        name: Update assets on WordPress.org
+        runs-on: ubuntu-latest
+        env:
+            SLUG: woocommerce-conversion-tracking
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install SVN ( Subversion )
+              run: |
+                sudo apt-get update
+                sudo apt-get install subversion
+
+            - name: Check out the SVN assets folder
+              run: svn checkout --non-interactive "https://plugins.svn.wordpress.org/${SLUG}/assets" svn-assets
+
+            - name: Copy .wordpress-org into it
+              run: |
+                rsync -rc --delete --exclude=.svn .wordpress-org/ svn-assets/
+                cd svn-assets
+                svn add --force --quiet .
+                svn status | awk '/^!/ { print substr($0, 9) }' | while read -r file; do svn delete --quiet "$file"; done
+                # Without a mime type, browsers download the images instead of showing them.
+                for ext in png:image/png jpg:image/jpeg jpeg:image/jpeg gif:image/gif svg:image/svg+xml; do
+                    find . -path ./.svn -prune -o -type f -name "*.${ext%%:*}" -print0 | xargs -0 -r svn propset --quiet svn:mime-type "${ext#*:}"
+                done
+
+            - name: Show the changes
+              id: changes
+              working-directory: svn-assets
+              run: |
+                svn status | tee ../svn-status.txt
+                echo "count=$(grep -c . ../svn-status.txt || true)" >> "$GITHUB_OUTPUT"
+                echo "deleted=$(grep -c '^D' ../svn-status.txt || true)" >> "$GITHUB_OUTPUT"
+                {
+                    echo '### Changes to the WordPress.org assets'
+                    echo '```'
+                    if [ -s ../svn-status.txt ]; then cat ../svn-status.txt; else echo 'Nothing to change.'; fi
+                    echo '```'
+                } >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Stop if assets would be deleted
+              if: ${{ steps.changes.outputs.deleted != '0' && !inputs.allow_deletions }}
+              run: |
+                echo "::error::This run would delete ${{ steps.changes.outputs.deleted }} asset(s) from WordPress.org. Add them to .wordpress-org/, or run again with allow_deletions."
+                exit 1
+
+            - name: Commit to WordPress.org
+              if: ${{ !inputs.dry_run && steps.changes.outputs.count != '0' }}
+              working-directory: svn-assets
+              env:
+                SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+                SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+              run: svn commit --non-interactive --no-auth-cache --username "$SVN_USERNAME" --password "$SVN_PASSWORD" -m "Update assets from GitHub (${GITHUB_SHA::7})"
