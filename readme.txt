@@ -288,6 +288,7 @@ Ask in the [WordPress.org support forum](https://wordpress.org/support/plugin/wo
 - **Update:** Settings from version 2 are upgraded automatically. X now uses an event ID for each event, so X may need a one-time setup.
 - **Update:** Pro must be version 3.0 or newer. An older Pro is paused until it is updated, and the free plugin keeps tracking.
 - **Update:** The Perfect Audience upsell and the greyed-out Pro checkboxes are gone from the free plugin.
+- **Update:** Requires WordPress 6.6, WooCommerce 8.5 and PHP 7.4.
 
 = Version 2.1.6 (06 Oct, 2026) =
 

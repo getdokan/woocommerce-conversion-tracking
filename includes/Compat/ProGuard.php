@@ -5,7 +5,7 @@ namespace StorePulse\ConversionTracking\Compat;
 /**
  * Keeps a Pro older than 3.0 dormant: its classes extend Free's 2.x classes, so they are never loaded.
  *
- * @since PLUGIN_SINCE
+ * @since 3.0.0
  */
 class ProGuard {
 

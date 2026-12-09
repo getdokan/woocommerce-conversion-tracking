@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registers the React admin bundles built into dist/
  *
- * @since PLUGIN_SINCE
+ * @since 3.0.0
  */
 class Assets {
 

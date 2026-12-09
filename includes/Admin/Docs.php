@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Docs links for the admin Help menu and the docs tiles
  *
- * @since PLUGIN_SINCE
+ * @since 3.0.0
  */
 class Docs {
 
@@ -88,7 +88,7 @@ class Docs {
         /**
          * Filter the Help menu links; Pro points Support at its own channel.
          *
-         * @since PLUGIN_SINCE
+         * @since 3.0.0
          *
          * @param array $links { docs, support, feature_request } URLs.
          */

@@ -5,7 +5,7 @@ namespace StorePulse\ConversionTracking\Admin;
 /**
  * Where every Upgrade, See pricing, Compare plans and Manage subscription link goes: Pro is sold only on WooCommerce.com.
  *
- * @since PLUGIN_SINCE
+ * @since 3.0.0
  */
 class Upgrade {
 
@@ -44,7 +44,7 @@ class Upgrade {
         /**
          * Filter the links every Upgrade and Manage subscription button opens.
          *
-         * @since PLUGIN_SINCE
+         * @since 3.0.0
          *
          * @param array $links { upgrade, manage } URLs.
          */

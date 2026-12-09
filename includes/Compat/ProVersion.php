@@ -5,7 +5,7 @@ namespace StorePulse\ConversionTracking\Compat;
 /**
  * Which Pro runs next to Free: none, one built for this Free, or an older one that Free pauses.
  *
- * @since PLUGIN_SINCE
+ * @since 3.0.0
  */
 class ProVersion {
 

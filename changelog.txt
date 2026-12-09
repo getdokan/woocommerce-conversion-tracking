@@ -1,5 +1,20 @@
 *** Conversion Tracking for WooCommerce Changelog ***
 
+= Version 3.0.0 (December 2026) =
+
+- **New:** A new admin with a dashboard, a page for each platform, a guided setup for new stores, and a What's new page.
+- **New:** Tracking Doctor checks your store for common setup problems.
+- **New:** Dashboard and Activity log show the last 24 hours of purchases and whether each platform received them.
+- **New:** "Respect cookie choices" with Google Consent Mode v2 and the WP Consent API.
+- **New:** Meta Pixel View product and Search events, and Google Analytics 4 Search and Sign up events, in the free plugin.
+- **New:** Choose the order value sent to each platform: items only, items and shipping, or the order total.
+- **New:** Skip tracking for chosen user roles. New stores skip administrators and shop managers.
+- **New:** Download a backup of your settings.
+- **Update:** Settings from version 2 are upgraded automatically. X now uses an event ID for each event, so X may need a one-time setup.
+- **Update:** Pro must be version 3.0 or newer. An older Pro is paused until it is updated, and the free plugin keeps tracking.
+- **Update:** The Perfect Audience upsell and the greyed-out Pro checkboxes are gone from the free plugin.
+- **Update:** Requires WordPress 6.6, WooCommerce 8.5 and PHP 7.4.
+
 = Version 2.1.6 (06 Oct, 2026) =
 
 - **New:** Google Analytics 4 integration with view item, add to cart, begin checkout and purchase events
