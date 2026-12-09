@@ -3,10 +3,10 @@ Contributors: tareq1988, wedevs
 Tags: conversion tracking, facebook pixel, ga4, google ads, tracking
 Donate link: https://tareq.co/donate/
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5.0
-WC tested up to: 11.1
+WC tested up to: 11.3
 Stable tag: 3.0.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

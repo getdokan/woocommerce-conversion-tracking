@@ -12,7 +12,7 @@ Requires at least: 6.6
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.5.0
-WC tested up to: 11.1
+WC tested up to: 11.3
 Text Domain: woocommerce-conversion-tracking
 Domain Path: /languages
 */
