@@ -21,6 +21,8 @@ Want to know which ad brought you the sale? Conversion Tracking for WooCommerce 
 
 If you spend money on ads, accurate purchase tracking shows what works, so you can put your budget where it pays back.
 
+[youtube https://www.youtube.com/watch?v=rGQpP7-QALM]
+
 = Why store owners use Conversion Tracking for WooCommerce =
 
 * **Each purchase counted once.** A purchase is sent once per order to each platform, even if the shopper reloads the thank-you page. Failed and cancelled orders are skipped.
